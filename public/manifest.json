@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Site Time Guard",
+  "version": "1.0.0",
+  "description": "Redirects you to your reading page after you exceed a daily time limit on chosen sites.",
+  "permissions": ["storage", "tabs", "alarms", "idle"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Site Time Guard"
+  },
+  "options_ui": {
+    "page": "index.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
